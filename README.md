@@ -1,3 +1,5 @@
+# Team: Adwaya, Adam, Xirui
+
 # Stat 184 Final Project--Fall 2026
 
 This repo will serve as the template file for the final course project. Further, this README file contains the project guidelines as a checklist, key dates to be aware of, the list of learning outcomes being assessed with this project, and a few suggestions. Be sure to read through all portions of the README carefully. For your final GitHub repository, you should update this README, leaving only the checklist, and adding the description and takeaways of your analysis similar to what we've practiced in class.
