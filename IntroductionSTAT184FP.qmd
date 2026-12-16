@@ -47,3 +47,30 @@ This dataset allows us to examine different types of satellites, their purposes,
 # Data Analysis and Visualizations
 
 Before creating our visualizations, we needed to prepare our datasets so that the information could be properly compared and analyzed. For our budget datasets, we needed to ensure that all spending was represented using consistent units, as well as adjusted for inflation. This allows us to make more accurate comparisons of spending across different categories and years. For the satellite dataset, we only focused on satellites associated with the United States and their intended purposes. These steps will allow us to create visualizations that are easier to interpret and directly answer our research questions.
+
+## NASA Funding Over Time
+
+The purpose of this visualization is to examine how NASA's total funding has changed overtime. We chose to use a line chart because it allows us to easily identify increases, decreases, and trends in spending. By using inflation adjusted values, we can better understand how NASA's funding has changed over the years without inflation affecting the comparisons.
+
+```{r}
+library(ggplot2)
+library(dplyr)
+library(tidyr)
+
+space <- read.csv("SpaceBudget.csv")
+satellite <- read.csv("SatelliteData.csv")
+
+colnames(space) <- c("Year", "NASA Total", "Planetary Total", "Mars", "Venus", "Mercury", "Outer Planets", "Moon", "Small Bodies", "Other", "Exploration", "science", "Space Operations", "Space Technology")
+
+head(space)
+```
+```{r}
+ggplot(space, aes(x = Year, y = "NASA Total")) +
+  geom_line(color = "steelblue", linewidth = 1.2) +
+  labs(title = "Total NASA Funding Over Time",
+       subtitle = "Adjusted for Inflation",
+       x = "Year",
+       y = "Funding (Millions of Dollars)") +
+  theme_minimal()
+```
+
