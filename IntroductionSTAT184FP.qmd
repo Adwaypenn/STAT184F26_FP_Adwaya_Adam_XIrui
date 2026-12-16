@@ -1,0 +1,49 @@
+---
+title: "STAT184 F26 Final Project"
+subtitle: "Adwaya Sharma, Adam Kungl, Xurui Chen"
+format: html
+editor: visual
+toc: true
+---
+
+# Introduction 
+
+Space exploration and development have been important areas of investment for the United States. From exploring other planets to developing satellites for communication, earth observation, technology development, and space science, the United States is investing in space for a wide variety of reasons.
+
+The main goal of our project is to determine the United States' main priorities in space exploration and development. We will use R to create visualizations that allow us to compare funding across different categories, identify trends over time, and evaluate the development of different types of satellites
+
+**Primary Research Question** 
+
+- What are the United States' main priorities in space exploration and development?
+
+**Secondary Research Questions** 
+
+- How does the United States allocate its funding across different areas of space exploration? 
+
+- What types of satellites does the United States prioritize, and how has this changed over time?
+
+# Data Sources 
+
+We looked at 3 different data sources to answer our research questions.
+
+## Historical NASA Budget
+
+Source: [The Planetary Society](https://www.planetary.org/space-policy/nasa-budget/historical)
+
+This dataset allows us to examine NASA's historical funding and understand how its overall budget has changed over time.
+
+## Planetary Exploration Budget Dataset
+
+Source: [The Planetary Society](https://www.planetary.org/space-policy/planetary-exploration-budget-dataset)
+
+This dataset allows us to examine funding specifically related to planetary exploration and identify trends in spending over time.
+
+## Satellite Database
+
+Source: [The Union of Concerned Scientists](https://www.ucs.org/resources/satellite-database)
+
+This dataset allows us to examine different types of satellites, their purposes, and their launch dates. We will use this to identify which types of satellites the United States prioritizes and how these priorities have changed over time.
+
+# Data Analysis and Visualizations
+
+Before creating our visualizations, we needed to prepare our datasets so that the information could be properly compared and analyzed. For our budget datasets, we needed to ensure that all spending was represented using consistent units, as well as adjusted for inflation. This allows us to make more accurate comparisons of spending across different categories and years. For the satellite dataset, we only focused on satellites associated with the United States and their intended purposes. These steps will allow us to create visualizations that are easier to interpret and directly answer our research questions.
