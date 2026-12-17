@@ -6,23 +6,23 @@ editor: visual
 toc: true
 ---
 
-# Introduction 
+# Introduction
 
 Space exploration and development have been important areas of investment for the United States. From exploring other planets to developing satellites for communication, Earth observation, technology development, and space science, the United States is investing in space for a wide variety of reasons.
 
 The main goal of our project is to determine the United States' main priorities in space exploration and development. We will use R to create visualizations that allow us to compare funding across different categories, identify trends over time, and evaluate the development of different types of satellites
 
-**Primary Research Question** 
+**Primary Research Question**
 
 - What are the United States' main priorities in space exploration and development?
 
-**Secondary Research Questions** 
+**Secondary Research Questions**
 
-- How does the United States allocate its funding across different areas of space exploration? 
+- How does the United States allocate its funding across different areas of space exploration?
 
 - What types of satellites does the United States prioritize, and how has this changed over time?
 
-# Data Sources 
+# Data Sources
 
 We looked at 3 different data sources to answer our research questions.
 
@@ -73,6 +73,7 @@ space$Year <- as.numeric(space$Year)
 space <- filter(space, !is.na(Year))
 space[-1] <- lapply(space[-1], function(x) parse_number(as.character(x)))
 ```
+
 ```{r}
 #| echo: false
 #| fig-width: 10
@@ -92,7 +93,8 @@ ggplot(space, aes(x = Year, y = `NASA Total`)) +
     panel.grid.major.x = element_blank()
   )
 ```
-From this visualization, we can see that NASA received its highest amount of funding during the mid 1960s, reaching nearly $80 billion with inflation considered. This period had the Space Race and the development of the Apollo program, which led to landing American astronauts on the Moon. Following this peak, the funding greatly decreased throughout the late 1960s and 1970s. We can also see another increase in the 1980s and the 1990s. Since the early 2000s, NASA's funding has remained consistent, with minor increases and decreases. Overall, this shows how the United States' financial commitment to NASA has changed over time, with its largest investment occurring during the early years of space exploration.
+
+From this visualization, we can see that NASA received its highest amount of funding during the mid 1960s, reaching nearly \$80 billion with inflation considered. This period had the Space Race and the development of the Apollo program, which led to landing American astronauts on the Moon. Following this peak, the funding greatly decreased throughout the late 1960s and 1970s. We can also see another increase in the 1980s and the 1990s. Since the early 2000s, NASA's funding has remained consistent, with minor increases and decreases. Overall, this shows how the United States' financial commitment to NASA has changed over time, with its largest investment occurring during the early years of space exploration.
 
 ## Planetary Exploration Funding
 
@@ -125,7 +127,7 @@ ggplot(planetary, aes(x = Period, y = Total, fill = Destination)) +
   theme(panel.grid.minor = element_blank(),
         panel.grid.major.x = element_blank())
 ```
-  
+
 From this visualization, we can see that NASA's priorities in planetary exploration have changed significantly over time. During the 1960s the Moon received the largest amount of funding, which aligns with the United States' efforts during the Space Race. In the early 1970s, funding shifted towards Mars, while funding towards the Moon decreased significantly. Overall planetary exploration funding declined during the late 1970s and 1980s before gradually increasing throughout the following decades.
 
 In more recent years, we can see that funding has become more distributed across different destinations, such as Mars, the outer planets, and the Moon. The period from 2020 to 2024 received the highest funding among the periods shown. We can also see interest in the Moon coming back. Although there seems to be a large decrease in budget in recent years, it is because it only contains data from 2025 and 2026, and not a full 5 year period. So far, it seems they are prioritizing exploring Mars, which aligns with the previous two decades.
