@@ -131,3 +131,75 @@ ggplot(planetary, aes(x = Period, y = Total, fill = Destination)) +
 From this visualization, we can see that NASA's priorities in planetary exploration have changed significantly over time. During the 1960s the Moon received the largest amount of funding, which aligns with the United States' efforts during the Space Race. In the early 1970s, funding shifted towards Mars, while funding towards the Moon decreased significantly. Overall planetary exploration funding declined during the late 1970s and 1980s before gradually increasing throughout the following decades.
 
 In more recent years, we can see that funding has become more distributed across different destinations, such as Mars, the outer planets, and the Moon. The period from 2020 to 2024 received the highest funding among the periods shown. We can also see interest in the Moon coming back. Although there seems to be a large decrease in budget in recent years, it is because it only contains data from 2025 and 2026, and not a full 5 year period. So far, it seems they are prioritizing exploring Mars, which aligns with the previous two decades.
+
+## NASA Spending by Directorate
+
+```{r}
+#| label: fig-directorate
+#| fig-cap: "NASA spending by directorate, adjusted for inflation."
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6
+spending <- space %>%
+  select(Year, Exploration, Science, `Space Operations`, `Space Technology`) %>%
+  filter(Year >= 2008) %>%
+  pivot_longer(cols = -Year, names_to = "Directorate",
+               values_to = "Funding", values_drop_na = TRUE)
+
+ggplot(spending, aes(x = Year, y = Funding, fill = Directorate)) +
+  geom_col() +
+  labs(title = "NASA Spending by Directorate",
+       subtitle = "Adjusted for Inflation",
+       x = "Year", y = "Funding (Millions of Dollars)") +
+  scale_y_continuous(labels = scales::comma) +
+  theme_minimal()
+```
+
+@fig-directorate shows how NASA splits its money across four areas since 2008. Space Operations got the most money until 2011, about $9.0 billion in 2010. After that it dropped to about $4.0 billion by 2026. Exploration went up from about $5.0 billion to about $7.5 billion. Science stayed between about $6.6 billion and $8.7 billion. Space Technology got the least, never more than $1.4 billion in a year.
+
+## U.S. Satellites by Purpose
+
+```{r}
+#| label: fig-satellites
+#| fig-cap: "Share of U.S. satellites launched in each five year period, by purpose."
+#| echo: false
+#| fig-width: 10
+#| fig-height: 6
+satellite_clean <- satellite %>%
+  mutate(Purpose = case_when(
+    grepl("Earth", Satellite.Purpose) ~ "Earth Observation",
+    grepl("Communications", Satellite.Purpose) ~ "Communications",
+    grepl("Space Science|Space Observation", Satellite.Purpose) ~ "Space Science",
+    grepl("Technology", Satellite.Purpose) ~ "Technology",
+    grepl("Navigation", Satellite.Purpose) ~ "Navigation",
+    grepl("Surveillance", Satellite.Purpose) ~ "Surveillance",
+    TRUE ~ "Other"),
+    LaunchYear = as.numeric(format(as.Date(Date.of.Launch, format = "%m/%d/%Y"), "%Y"))) %>%
+  filter(!is.na(LaunchYear), LaunchYear >= 1990) %>%
+  mutate(StartYear = floor(LaunchYear / 5) * 5,
+         Period = paste0(StartYear, "-", pmin(StartYear + 4, 2023)))
+
+ggplot(satellite_clean, aes(x = Period, fill = Purpose)) +
+  geom_bar(position = "fill") +
+  labs(title = "U.S. Satellites by Purpose",
+       x = "Five Year Launch Period", y = "Share of Satellites") +
+  scale_y_continuous(labels = scales::percent) +
+  theme_minimal()
+```
+
+```{r}
+#| label: tbl-satellites
+#| tbl-cap: "Number of U.S. satellites by purpose."
+#| echo: false
+satellite_clean %>%
+  count(Purpose, sort = TRUE) %>%
+  knitr::kable(col.names = c("Purpose", "Number of Satellites"))
+```
+
+@tbl-satellites shows that 4,400 of the 5,160 U.S. satellites we kept, about 85%, are for communications. Earth observation is next with 509, then technology with 150. @fig-satellites shows how this changed over time. From 2005 to 2014, about half of the launches were for communications. From 2015 to 2019 that dropped to about 39%, and Earth observation was the top purpose at 43%. From 2020 to 2023 communications jumped to about 92%. This is probably because of big groups of communication satellites launched together. The number of launches per year was 40 or fewer until 2016. It reached 1,816 in 2022. The last period is shorter because our data stops in May 2023.
+
+# Conclusion
+
+The United States spent the most on space in the 1960s. NASA's funding peaked in 1964 and has been lower since. For planetary missions, the money moved from the Moon in the 1960s to Mars and the outer planets. Inside NASA, the money moved from Space Operations to Exploration. In orbit, most U.S. satellites are for communications.
+
+Our work has some limits. The satellite data stops in May 2023. It does not tell us how much money went to each satellite. The budget numbers come from sources that other people put together. In the future, we could match missions to their budgets and add newer satellite data.
