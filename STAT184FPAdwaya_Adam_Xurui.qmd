@@ -10,7 +10,7 @@ toc: true
 
 Space exploration and development have been important areas of investment for the United States. From exploring other planets to developing satellites for communication, Earth observation, technology development, and space science, the United States is investing in space for a wide variety of reasons.
 
-The main goal of our project is to determine the United States' main priorities in space exploration and development. We will use R to create visualizations that allow us to compare funding across different categories, identify trends over time, and evaluate the development of different types of satellites
+The main goal of our project is to determine the United States' main priorities in space exploration and development. We will use R to create visualizations that allow us to compare funding across different categories, identify trends over time, and evaluate the development of different types of satellites.
 
 **Primary Research Question**
 
@@ -200,6 +200,8 @@ satellite_clean %>%
 
 # Conclusion
 
-The United States spent the most on space in the 1960s. NASA's funding peaked in 1964 and has been lower since. For planetary missions, the money moved from the Moon in the 1960s to Mars and the outer planets. Inside NASA, the money moved from Space Operations to Exploration. In orbit, most U.S. satellites are for communications.
+Throughout our research, we found that the United States spent the most on space in the 1960s. NASA's funding peaked in 1964 and has been lower since. For planetary missions, the money moved from the Moon in the 1960s to Mars and the outer planets. Inside NASA, the money moved from Space Operations to Exploration. 
+
+While looking at satellite data, we found that communications is the most common purpose, which accounted for about 85% of the total satellites. Although Earth Observation became the most common purpose from 2015 to 2019, communications became the dominant purpose again from 2020 to 2023. This suggests that the United States is not only interested in exploring space but also in using space to develop technologies that benefit people on Earth.
 
 Our work has some limits. The satellite data stops in May 2023. It does not tell us how much money went to each satellite. The budget numbers come from sources that other people put together. In the future, we could match missions to their budgets and add newer satellite data.
