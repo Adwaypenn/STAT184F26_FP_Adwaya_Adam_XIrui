@@ -1,7 +1,9 @@
 ---
 title: "STAT184 F26 Final Project"
 subtitle: "Adwaya Sharma, Adam Kungl, Xurui Chen"
-format: html
+format: 
+  pdf:
+    fig-pos: "H"
 editor: visual
 toc: true
 ---
@@ -205,3 +207,8 @@ Throughout our research, we found that the United States spent the most on space
 While looking at satellite data, we found that communications is the most common purpose, which accounted for about 85% of the total satellites. Although Earth Observation became the most common purpose from 2015 to 2019, communications became the dominant purpose again from 2020 to 2023. This suggests that the United States is not only interested in exploring space but also in using space to develop technologies that benefit people on Earth.
 
 Our work has some limits. The satellite data stops in May 2023. It does not tell us how much money went to each satellite. The budget numbers come from sources that other people put together. In the future, we could match missions to their budgets and add newer satellite data.
+
+# Code Appendix
+
+      ```{r codeAppend, ref.label=knitr::all_labels(), echo=TRUE, eval=FALSE}
+      ```
